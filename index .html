@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 8 Math Academy — Prep 2 Term 1 Interactive Platform</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp mathematical notation -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Student Welcome Modal (Name & Class Entry) -->
+  <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md transition-opacity duration-300">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-2xl shadow-md">
+          ∑
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+          أهلاً بك في منصة الرياضيات
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Grade 8 Math Academy • Prep 2 First Term
+        </p>
+      </div>
+
+      <form id="student-form" class="space-y-4">
+        <div>
+          <label for="student-name-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5 text-right">
+            اسم الطالب / الطالبة (Student Name)
+          </label>
+          <input
+            id="student-name-input"
+            type="text"
+            required
+            dir="auto"
+            placeholder="اكتب اسمك هنا... (مثال: أحمد محمد)"
+            class="w-full px-4 py-3 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition"
+          />
+        </div>
+
+        <div>
+          <label for="student-class-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5 text-right">
+            الفصل (Class)
+          </label>
+          <input
+            id="student-class-input"
+            type="text"
+            required
+            dir="auto"
+            placeholder="اكتب فصلك هنا... (مثال: 2/1 أو 2/A)"
+            class="w-full px-4 py-3 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-md transition transform active:scale-[0.99]"
+        >
+          دخول المنصة الآن • Enter Platform →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Mobile Sidebar Toggle + Logo -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" aria-label="Toggle Curriculum Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="showOverview()">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+            ∑
+          </div>
+          <div>
+            <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight text-slate-900 dark:text-white">
+              Grade 8 Math Academy
+            </h1>
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">
+              Preparatory 2 • First Term • All 17 Lessons
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Global Search -->
+      <div class="flex-1 max-w-md hidden md:block">
+        <div class="relative">
+          <input
+            id="search-input"
+            type="text"
+      <!-- Right: Student Badge, Progress Pill & Theme Switcher -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          id="student-badge-btn"
+          onclick="openWelcomeModal()"
+          title="تعديل الاسم والفصل"
+          class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900/60 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition text-xs font-bold"
+        >
+          <span>👤</span>
+          <span id="header-student-info" class="max-w-[130px] sm:max-w-[200px] truncate"></span>
+        </button>
+
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/50">
+          <span class="text-xs font-semibold text-indigo-700 dark:text-indigo-300" id="header-progress-text">0 / 17 Mastered</span>
+          <div class="w-16 h-2 bg-indigo-200 dark:bg-indigo-900 rounded-full overflow-hidden">
+            <div id="header-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Left Curriculum Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 w-80 h-[calc(100vh-4rem)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
+      <!-- Mobile Search inside Sidebar -->
+      <div class="p-3 border-b border-slate-200 dark:border-slate-800 md:hidden">
+        <input
+          id="mobile-search-input"
+          type="text"
+          placeholder="Search lessons..."
+          class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+      </div>
+
+      <!-- Course Overview Quick Link -->
+      <div class="p-3 border-b border-slate-200 dark:border-slate-800">
+        <button onclick="showOverview()" id="nav-overview-btn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 transition">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Course Dashboard
+          </span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-200/70 dark:bg-indigo-800/70">17 Lessons</span>
+        </button>
+      </div>
+
+      <!-- Units & Lessons Tree -->
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-4">
+        <!-- Populated dynamically by JS -->
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+      <!-- Dynamic Content Injected Here -->
+    </main>
+
+  </div>
+
+  <!-- Toast / Message Box -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // COMPLETE CURRICULUM DATABASE (ALL 4 UNITS / 17 APPROVED LESSONS)
+    // =========================================================================
+    const CURRICULUM = [
+      {
+        unitId: 1,
+        unitTitle: "Unit 1: Numbers and Their Operations",
+        unitColor: "indigo",
+        unitDescription: "Explore irrational numbers, intervals on the real line, operations on radicals, and integer exponent laws.",
+        lessons: [
+          {
+            id: "1-1",
+            title: "Real Numbers",
+            pages: "Book pp. 2–7",
+            outcomes: [
+              "Understand the concept of an irrational number (ℚ').",
+              "Estimate the approximate value of an irrational number and locate it on a number line.",
+              "Understand the set of real numbers (ℝ = ℚ ∪ ℚ') and its subsets.",
+              "Compare, order, and solve equations in ℝ and ℚ'."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
+                  <h4 class="font-bold text-indigo-900 dark:text-indigo-200 mb-2">1. Sets of Numbers</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Rational Numbers ($\\mathbb{Q}$):</strong> Numbers written as $\\frac{a}{b}$ ($a, b \\in \\mathbb{Z}, b \\neq 0$), including integers, terminating decimals ($0.125$), recurring decimals ($3.\\overline{6}$), percentages, and roots of perfect squares/cubes ($\\sqrt{25}=5$, $\\sqrt[3]{-27}=-3$).</li>
+                    <li><strong>Irrational Numbers ($\\mathbb{Q}'$):</strong> Numbers that <em>cannot</em> be written as $\\frac{a}{b}$. Their decimals are infinite and non-recurring (e.g., $\\sqrt{2}$, $\\sqrt[3]{5}$, $\\pi \\approx 3.14159...$, and the Golden Ratio $\\varphi = \\frac{1+\\sqrt{5}}{2}$).</li>
+                    <li><strong>Real Numbers ($\\mathbb{R}$):</strong> $\\mathbb{R} = \\mathbb{Q} \\cup \\mathbb{Q}'$ and $\\mathbb{Q} \\cap \\mathbb{Q}' = \\emptyset$. Note: $\\sqrt{-a} \\notin \\mathbb{R}$ for $a > 0$, whereas $\\sqrt[3]{-8} = -2 \\in \\mathbb{R}$.</li>
+                  </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <h4 class="font-bold text-slate-900 dark:text-white mb-2">2. Estimating Irrational Roots & Solving Equations</h4>
+                  <p class="text-sm mb-2">Bound $\\sqrt{x}$ between two consecutive perfect squares: e.g., $9 < 11 < 16 \\implies 3 < \\sqrt{11} < 4$ (closer to $3$).</p>
+                  <p class="text-sm">For equations: If $x^2 = a$ ($a > 0$), $x = \\pm\\sqrt{a}$. If $x^2 < 0$, S.S. $= \\emptyset$ in $\\mathbb{R}$. Always verify if the solution belongs to the required set ($\\mathbb{R}$ or $\\mathbb{Q}'$).</p>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. Which of the following numbers is an irrational number?",
+                options: ["$0.\\overline{3}$", "$\\sqrt{\\frac{9}{25}}$", "$\\sqrt{5}$", "$\\sqrt[3]{-125}$"],
+                answer: 2,
+                explanation: "$5$ is not a perfect square, so $\\sqrt{5} \\in \\mathbb{Q}'$. The others equal $\\frac{1}{3}$, $\\frac{3}{5}$, and $-5$."
+              },
+              {
+                q: "2. If $x \\in \\mathbb{Z}$ and $x < \\sqrt{29} < x + 1$, what is the value of $x$?",
+                options: ["$4$", "$5$", "$6$", "$7$"],
+                answer: 1,
+                explanation: "Since $25 < 29 < 36$, taking square roots gives $5 < \\sqrt{29} < 6$, so $x = 5$."
+              },
+              {
+                q: "3. Estimating $\\sqrt{41}$ to the closest integer is ..........",
+                options: ["$6$", "$7$", "$36$", "$49$"],
+                answer: 0,
+                explanation: "$36 < 41 < 49$, and $41$ is closer to $36$ ($5$ units away) than to $49$ ($8$ units away), so $\\sqrt{41} \\approx 6$."
+              },
+              {
+                q: "4. Estimating $\\sqrt[3]{25}$ to the closest integer is ..........",
+                options: ["$2$", "$3$", "$5$", "$12.5$"],
+                answer: 1,
+                explanation: "$8 < 25 < 27$, and $25$ is very close to $27$, so $\\sqrt[3]{25} \\approx 3$."
+              },
+              {
+                q: "5. Which of the following is an irrational number that lies between $2$ and $3$?",
+                options: ["$2.\\overline{5}$", "$\\sqrt{10}$", "$\\sqrt{6.25}$", "$\\sqrt[3]{9}$"],
+                answer: 3,
+                explanation: "$8 < 9 < 27 \\implies 2 < \\sqrt[3]{9} < 3$, and $9$ is not a perfect cube."
+              },
+              {
+                q: "6. If $1 < \\sqrt{n} < 2$, which of the following is a possible value for $n$?",
+                options: ["$1$", "$2$", "$4$", "$8$"],
+                answer: 1,
+                explanation: "Squaring all parts gives $1 < n < 4$, so $n = 2$ is valid."
+              },
+              {
+                q: "7. Which number lies between $9$ and $10$ on the number line, closer to $9$?",
+                options: ["$\\sqrt{86}$", "$\\sqrt{96}$", "$\\sqrt{81}$", "$\\sqrt{78}$"],
+                answer: 0,
+                explanation: "$9 = \\sqrt{81}$ and $10 = \\sqrt{100}$. $\\sqrt{86}$ is between them and closer to $\\sqrt{81}$."
+              },
+              {
+                q: "8. If $x$ and $y$ are two consecutive integers such that $x < \\sqrt{57} < y$, what is $x + y$?",
+                options: ["$11$", "$13$", "$15$", "$17$"],
+                answer: 2,
+                explanation: "$49 < 57 < 64 \\implies 7 < \\sqrt{57} < 8$. Thus $x=7, y=8$, and $x+y=15$."
+              }
+            ],
+            written: [
+              {
+                q: "9. Discuss: Hamza wrote $4 < 5 < 9 \\implies 2 < \\sqrt{5} < 3 \\implies -3 < -\\sqrt{5} < -2$. Aser wrote $-9 < -5 < -4 \\implies -\\sqrt{9} < -\\sqrt{5} < -\\sqrt{4}$. Who used the correct method?",
+                ans: "Hamza followed the correct method. Aser took square roots of negative numbers, which do not exist in $\\mathbb{R}$."
+              },
+              {
+                q: "10. Compare using $<$, $>$, or $=$: (a) $\\sqrt{96} \\square 14$   (b) $-\\sqrt{7} \\square -2.6$   (c) $\\sqrt[3]{25} \\square \\sqrt{9}$",
+                ans: "(a) $<$ (since $14 = \\sqrt{196}$)   (b) $<$ (since $-2.6 = -\\sqrt{6.76}$)   (c) $<$ (since $\\sqrt{9} = 3 = \\sqrt[3]{27}$)."
+              },
+              {
+                q: "11. Arrange ascendingly: $5.3\\overline{6}$, $6\\frac{4}{5}$, $7$, $\\sqrt{40}$.",
+                ans: "$5.3\\overline{6} < \\sqrt{40} < 6\\frac{4}{5} < 7$ (since $\\sqrt{40} \\approx 6.32$ and $6\\frac{4}{5} = 6.8$)."
+              },
+              {
+                q: "12. Find the solution set in $\\mathbb{R}$: (a) $x^3 - 11 = 5$   (b) $2x^3 + 13 = 67$   (c) $3x^2 - 1 = -13$",
+                ans: "(a) $\\{\\sqrt[3]{16}\\}$   (b) $x^3 = 27 \\implies \\{3\\}$   (c) $x^2 = -4 \\implies \\emptyset$ in $\\mathbb{R}$."
+              },
+              {
+                q: "13. Find the solution set in $\\mathbb{Q}'$: (a) $2x^2 - 3 = 9$   (b) $6x^2 - 3 = 4x^2 + 7$   (c) $2(x^3 + 1) = 18$",
+                ans: "(a) $\\{\\sqrt{6}, -\\sqrt{6}\\}$   (b) $\\{\\sqrt{5}, -\\sqrt{5}\\}$   (c) $x = 2 \\notin \\mathbb{Q}' \\implies \\emptyset$."
+              },
+              {
+                q: "14. Geometry & Integration: A square has area $29\\text{ cm}^2$. To which sets does its side length belong? Also, find the edge of a clay cube of total surface area $300\\text{ cm}^2$.",
+                ans: "Square side $= \\sqrt{29}\\text{ cm} \\in \\mathbb{R}$ and $\\mathbb{Q}'$. Cube total area $6l^2 = 300 \\implies l = \\sqrt{50}\\text{ cm}$ (irrational)."
+              },
+              {
+                q: "15. Creative Thinking: If $10 < \\sqrt{x} < 11$ and $12 < \\sqrt{y} < 13$ where $x, y \\in \\mathbb{Z}_+$, find the largest value of $y - x$.",
+                ans: "$100 < x < 121 \\implies \\min x = 101$. $144 < y < 169 \\implies \\max y = 168$. Largest $y - x = 168 - 101 = 67$."
+              }
+            ]
+          },
+          {
+            id: "1-2",
+            title: "Intervals and Their Operations",
+            pages: "Book pp. 8–13",
+            outcomes: [
+              "Recognize bounded (closed, open, half-open) and unbounded intervals as subsets of ℝ.",
+              "Represent intervals algebraically and graphically on the real number line.",
+              "Perform Union (∪), Intersection (∩), Difference (−), and Complement (') on intervals."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
+                  <h4 class="font-bold text-indigo-900 dark:text-indigo-200 mb-2">1. Types of Intervals ($a < b$)</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Closed $[a, b]$:</strong> $\\{x : x \\in \\mathbb{R}, a \\le x \\le b\\}$ (both endpoints included $\\bullet$).</li>
+                    <li><strong>Open $]a, b[$:</strong> $\\{x : x \\in \\mathbb{R}, a < x < b\\}$ (both endpoints excluded $\\circ$).</li>
+                    <li><strong>Half-Open $[a, b[$ or $]a, b]$:</strong> One endpoint included, one excluded.</li>
+                    <li><strong>Unbounded:</strong> $[a, \\infty[$, $]a, \\infty[$, $]-\\infty, a]$, $]-\\infty, a[$. Brackets at $\\pm\\infty$ are always open.</li>
+                  </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <h4 class="font-bold text-slate-900 dark:text-white mb-2">2. Special Sets & Set Operations</h4>
+                  <p class="text-sm">$\\mathbb{R} = ]-\\infty, \\infty[$, $\\mathbb{R}_+ = ]0, \\infty[$, $\\mathbb{R}_- = ]-\\infty, 0[$, Non-negative reals $= [0, \\infty[$. Always sketch both intervals on a number line to find $X \\cup Y$, $X \\cap Y$, $X - Y$, and $X' = \\mathbb{R} - X$.</p>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. $\\{x : x \\in \\mathbb{R}, -2 < x \\le 3\\} = $ ..........",
+                options: ["$[-2, 3]$", "$]-2, 3]$", "$[-2, 3[$", "$]-2, 3[$"],
+                answer: 1,
+                explanation: "$-2$ has strict inequality (open bracket), while $3$ has $\\le$ (closed bracket)."
+              },
+              {
+                q: "2. Which of the following numbers belongs to $[-3, 4[$?",
+                options: ["$-4$", "$-3$", "$4$", "$5$"],
+                answer: 1,
+                explanation: "$-3$ has a closed bracket so $-3 \\in [-3, 4[$, while $4$ is excluded."
+              },
+              {
+                q: "3. The interval representing the set of non-negative real numbers is ..........",
+                options: ["$]0, \\infty[$", "$[0, \\infty[$", "$]-\\infty, 0]$", "$]-\\infty, 0[$"],
+                answer: 1,
+                explanation: "Non-negative real numbers include $0$ and all positive real numbers: $[0, \\infty[$."
+              },
+              {
+                q: "4. $[-2, 5] - \\{-2, 5\\} = $ ..........",
+                options: ["$]-2, 5[$", "$[-2, 5[$", "$]-2, 5]$", "$\\{0\\}$"],
+                answer: 0,
+                explanation: "Removing both endpoints from a closed interval opens both ends."
+              },
+              {
+                q: "5. $]-1, 4[ \\cup \\{-1, 4\\} = $ ..........",
+                options: ["$]-1, 4[$", "$[-1, 4[$", "$]-1, 4]$", "$[-1, 4]$"],
+                answer: 3,
+                explanation: "Adding both endpoints closes the interval at both ends: $[-1, 4]$."
+              },
+              {
+                q: "6. $\\mathbb{R}_+ \\cap [-3, 4] = $ ..........",
+                options: ["$[0, 4]$", "$]0, 4]$", "$[-3, 0[$", "$]-3, 4]$"],
+                answer: 1,
+                explanation: "$\\mathbb{R}_+ = ]0, \\infty[$, so its intersection with $[-3, 4]$ is $]0, 4]$."
+              },
+              {
+                q: "7. If $X = ]-\\infty, 3]$, then $X' = $ ..........",
+                options: ["$[3, \\infty[$", "$]3, \\infty[$", "$]-\\infty, 3[$", "$]-\\infty, -3[$"],
+                answer: 1,
+                explanation: "Since $3 \\in X$, $3 \\notin X'$, giving $]3, \\infty[$."
+              },
+              {
+                q: "8. $[-3, 2] - [0, 5] = $ ..........",
+                options: ["$[-3, 0]$", "$[-3, 0[$", "$]2, 5]$", "$[2, 5]$"],
+                answer: 1,
+                explanation: "Removing $[0, 5]$ removes $0$ from $[-3, 2]$, leaving $0$ open: $[-3, 0[$."
+              }
+            ],
+            written: [
+              {
+                q: "9. If $X = [-2, 3]$ and $Y = [1, 5[$, find: (a) $X \\cup Y$  (b) $X \\cap Y$  (c) $X - Y$  (d) $Y - X$",
+                ans: "(a) $[-2, 5[$   (b) $[1, 3]$   (c) $[-2, 1[$   (d) $]3, 5[$"
+              },
+              {
+                q: "10. If $A = ]-\\infty, 2]$ and $B = ]-3, \\infty[$, find: (a) $A \\cap B$  (b) $A \\cup B$  (c) $A - B$  (d) $B - A$",
+                ans: "(a) $]-3, 2]$   (b) $\\mathbb{R}$   (c) $]-\\infty, -3]$   (d) $]2, \\infty[$"
+              },
+              {
+                q: "11. Physics & Geometry: (a) Temperature $T$ must be strictly greater than $-5^\\circ\\text{C}$ and at most $12^\\circ\\text{C}$. Write as an interval. (b) Find the interval of the third side $x$ of a triangle with sides $5\\text{ cm}$ and $8\\text{ cm}$.",
+                ans: "(a) $]-5, 12]$   (b) By triangle inequality ($8-5 < x < 8+5$): $]3, 13[$."
+              },
+              {
+                q: "12. Creative Thinking: If $X = [a, 5]$ and $Y = [2, b]$, with $X \\cap Y = [2, 5]$ and $X \\cup Y = [-1, 8]$, find $a$ and $b$.",
+                ans: "$a = -1$ and $b = 8$."
+              }
+            ]
+          },
+          {
+            id: "1-3",
+            title: "Operations on Real Numbers",
+            pages: "Book pp. 14–19",
+            outcomes: [
+              "Apply Closure, Commutative, Associative, Identity, Inverse, and Distributive properties in ℝ.",
+              "Combine like radicals and expand products involving square roots.",
+              "Find additive and multiplicative inverses of real numbers."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
+                  <h4 class="font-bold text-indigo-900 dark:text-indigo-200 mb-2">1. Identities & Inverses in $\\mathbb{R}$</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Additive Identity:</strong> $0$. <strong>Additive Inverse of $a$:</strong> $-a$ (e.g., inverse of $2 - \\sqrt{7}$ is $\\sqrt{7} - 2$).</li>
+                    <li><strong>Multiplicative Identity:</strong> $1$. <strong>Multiplicative Inverse of $a \\neq 0$:</strong> $\\frac{1}{a}$.</li>
+                  </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <h4 class="font-bold text-slate-900 dark:text-white mb-2">2. Radical Operations</h4>
+                  <p class="text-sm mb-1">$a\\sqrt{x} + b\\sqrt{x} = (a+b)\\sqrt{x}$ (Note: $\\sqrt{a+b} \\neq \\sqrt{a} + \\sqrt{b}$).</p>
+                  <p class="text-sm">$(\\sqrt{a} + \\sqrt{b})(\\sqrt{a} - \\sqrt{b}) = a - b$, and $(\\sqrt{a} \\pm \\sqrt{b})^2 = a \\pm 2\\sqrt{ab} + b$.</p>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. $3\\sqrt{5} + 2\\sqrt{5} = $ ..........",
+                options: ["$5\\sqrt{10}$", "$6\\sqrt{5}$", "$5\\sqrt{5}$", "$25$"],
+                answer: 2,
+                explanation: "Add the coefficients of like radicals: $(3 + 2)\\sqrt{5} = 5\\sqrt{5}$."
+              },
+              {
+                q: "2. $2\\sqrt{3} \\times 5\\sqrt{3} = $ ..........",
+                options: ["$10\\sqrt{3}$", "$30$", "$7\\sqrt{3}$", "$10\\sqrt{6}$"],
+                answer: 1,
+                explanation: "$(2 \\times 5) \\times (\\sqrt{3} \\times \\sqrt{3}) = 10 \\times 3 = 30$."
+              },
+              {
+                q: "3. The additive inverse of $2 - \\sqrt{7}$ is ..........",
+                options: ["$2 + \\sqrt{7}$", "$-2 - \\sqrt{7}$", "$\\sqrt{7} - 2$", "$\\frac{1}{2 - \\sqrt{7}}$"],
+                answer: 2,
+                explanation: "$-(2 - \\sqrt{7}) = -2 + \\sqrt{7} = \\sqrt{7} - 2$."
+              },
+              {
+                q: "4. The multiplicative inverse of $\\frac{\\sqrt{2}}{6}$ in simplest form is ..........",
+                options: ["$\\frac{6}{\\sqrt{2}}$", "$3\\sqrt{2}$", "$-\\frac{\\sqrt{2}}{6}$", "$6\\sqrt{2}$"],
+                answer: 1,
+                explanation: "Reciprocal is $\\frac{6}{\\sqrt{2}} = \\frac{6\\sqrt{2}}{2} = 3\\sqrt{2}$."
+              },
+              {
+                q: "5. $(\\sqrt{5} - \\sqrt{2})(\\sqrt{5} + \\sqrt{2}) = $ ..........",
+                options: ["$3$", "$7$", "$\\sqrt{3}$", "$2\\sqrt{5}$"],
+                answer: 0,
+                explanation: "Difference of two squares: $(\\sqrt{5})^2 - (\\sqrt{2})^2 = 5 - 2 = 3$."
+              },
+              {
+                q: "6. $(\\sqrt{3} + 1)^2 = $ ..........",
+                options: ["$4$", "$4 + \\sqrt{3}$", "$4 + 2\\sqrt{3}$", "$10 + 2\\sqrt{3}$"],
+                answer: 2,
+                explanation: "$(\\sqrt{3})^2 + 2\\sqrt{3} + 1^2 = 3 + 2\\sqrt{3} + 1 = 4 + 2\\sqrt{3}$."
+              },
+              {
+                q: "7. $\\sqrt{9 + 16} - \\sqrt{9} = $ ..........",
+                options: ["$4$", "$2$", "$16$", "$-2$"],
+                answer: 1,
+                explanation: "$\\sqrt{25} - 3 = 5 - 3 = 2$."
+              },
+              {
+                q: "8. Three times the number $\\sqrt{2}$ is ..........",
+                options: ["$\\sqrt{6}$", "$\\sqrt{18}$", "$\\sqrt{5}$", "$3 + \\sqrt{2}$"],
+                answer: 1,
+                explanation: "$3\\sqrt{2} = \\sqrt{9 \\times 2} = \\sqrt{18}$."
+              }
+            ],
+            written: [
+              {
+                q: "9. Simplify: (a) $4\\sqrt{3} - 2\\sqrt{5} + 3\\sqrt{3} + 5\\sqrt{5}$   (b) $(\\sqrt{5} - 3)^2 + 6\\sqrt{5}$",
+                ans: "(a) $7\\sqrt{3} + 3\\sqrt{5}$   (b) $(5 - 6\\sqrt{5} + 9) + 6\\sqrt{5} = 14$."
+              },
+              {
+                q: "10. If $a = 2\\sqrt{3} + 3\\sqrt{2}$ and $b = 2\\sqrt{3} - 3\\sqrt{2}$, find: (a) $a + b$  (b) $ab$  (c) $a^2 - b^2$",
+                ans: "(a) $4\\sqrt{3}$   (b) $12 - 18 = -6$   (c) $(a+b)(a-b) = (4\\sqrt{3})(6\\sqrt{2}) = 24\\sqrt{6}$."
+              },
+              {
+                q: "11. Geometry: Find the perimeter and area of a rectangle with length $(\\sqrt{7} + \\sqrt{3})\\text{ cm}$ and width $(\\sqrt{7} - \\sqrt{3})\\text{ cm}$.",
+                ans: "Perimeter $= 2(2\\sqrt{7}) = 4\\sqrt{7}\\text{ cm}$. Area $= 7 - 3 = 4\\text{ cm}^2$."
+              },
+              {
+                q: "12. Creative Thinking: If $x + \\frac{1}{x} = \\sqrt{7}$, find the numerical value of $x^2 + \\frac{1}{x^2}$.",
+                ans: "Squaring both sides: $x^2 + 2 + \\frac{1}{x^2} = 7 \\implies x^2 + \\frac{1}{x^2} = 5$."
+              }
+            ]
+          },
+          {
+            id: "1-4",
+            title: "Laws of Square and Cube Roots",
+            pages: "Book pp. 20–24",
+            outcomes: [
+              "Apply multiplication and division laws of square and cube roots.",
+              "Rationalize monomial and binomial denominators using conjugate numbers."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
+                  <h4 class="font-bold text-indigo-900 dark:text-indigo-200 mb-2">1. Multiplication & Division Laws</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Square Roots ($a,b \\ge 0$):</strong> $\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$, $\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}$, and $a\\sqrt{b} = \\sqrt{a^2b}$.</li>
+                    <li><strong>Cube Roots ($a,b \\in \\mathbb{R}$):</strong> $\\sqrt[3]{ab} = \\sqrt[3]{a}\\sqrt[3]{b}$, $\\sqrt[3]{\\frac{a}{b}} = \\frac{\\sqrt[3]{a}}{\\sqrt[3]{b}}$, and $a\\sqrt[3]{b} = \\sqrt[3]{a^3b}$.</li>
+                  </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <h4 class="font-bold text-slate-900 dark:text-white mb-2">2. Conjugate Numbers</h4>
+                  <p class="text-sm">$(\\sqrt{a} + \\sqrt{b})$ and $(\\sqrt{a} - \\sqrt{b})$ are conjugates. Their product is always rational: $(\\sqrt{a} + \\sqrt{b})(\\sqrt{a} - \\sqrt{b}) = a - b$. Multiply numerator and denominator by the conjugate to rationalize denominators.</p>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. $\\sqrt{18} + \\sqrt{8} = $ ..........",
+                options: ["$\\sqrt{26}$", "$5\\sqrt{2}$", "$6\\sqrt{2}$", "$13\\sqrt{2}$"],
+                answer: 1,
+                explanation: "$3\\sqrt{2} + 2\\sqrt{2} = 5\\sqrt{2}$."
+              },
+              {
+                q: "2. $\\sqrt[3]{16} - \\sqrt[3]{2} = $ ..........",
+                options: ["$\\sqrt[3]{14}$", "$2$", "$\\sqrt[3]{2}$", "$2\\sqrt[3]{2}$"],
+                answer: 2,
+                explanation: "$2\\sqrt[3]{2} - \\sqrt[3]{2} = \\sqrt[3]{2}$."
+              },
+              {
+                q: "3. $\\frac{6}{\\sqrt{3}} = $ ..........",
+                options: ["$2$", "$3\\sqrt{3}$", "$2\\sqrt{3}$", "$\\sqrt{2}$"],
+                answer: 2,
+                explanation: "$\\frac{6\\sqrt{3}}{3} = 2\\sqrt{3}$."
+              },
+              {
+                q: "4. $2\\sqrt[3]{3} = $ ..........",
+                options: ["$\\sqrt[3]{6}$", "$\\sqrt[3]{12}$", "$\\sqrt[3]{24}$", "$\\sqrt[3]{54}$"],
+                answer: 2,
+                explanation: "$\\sqrt[3]{2^3 \\times 3} = \\sqrt[3]{8 \\times 3} = \\sqrt[3]{24}$."
+              },
+              {
+                q: "5. The multiplicative inverse of $\\sqrt{7} - \\sqrt{6}$ in simplest form is ..........",
+                options: ["$\\sqrt{6} - \\sqrt{7}$", "$\\sqrt{7} + \\sqrt{6}$", "$-\\sqrt{7} - \\sqrt{6}$", "$1$"],
+                answer: 1,
+                explanation: "$\\frac{1}{\\sqrt{7}-\\sqrt{6}} \\times \\frac{\\sqrt{7}+\\sqrt{6}}{\\sqrt{7}+\\sqrt{6}} = \\frac{\\sqrt{7}+\\sqrt{6}}{7-6} = \\sqrt{7}+\\sqrt{6}$."
+              },
+              {
+                q: "6. $\\frac{4}{\\sqrt{5} - 1} = $ ..........",
+                options: ["$\\sqrt{5} - 1$", "$\\sqrt{5} + 1$", "$4(\\sqrt{5} + 1)$", "$\\frac{\\sqrt{5} + 1}{4}$"],
+                answer: 1,
+                explanation: "$\\frac{4(\\sqrt{5}+1)}{5-1} = \\frac{4(\\sqrt{5}+1)}{4} = \\sqrt{5}+1$."
+              }
+            ],
+            written: [
+              {
+                q: "7. Simplify: (a) $\\sqrt{75} - 2\\sqrt{27} + \\sqrt{12}$   (b) $\\sqrt[3]{54} + \\sqrt[3]{16} - \\sqrt[3]{250}$",
+                ans: "(a) $5\\sqrt{3} - 6\\sqrt{3} + 2\\sqrt{3} = \\sqrt{3}$   (b) $3\\sqrt[3]{2} + 2\\sqrt[3]{2} - 5\\sqrt[3]{2} = 0$."
+              },
+              {
+                q: "8. Make the denominator an integer: (a) $\\frac{4}{\\sqrt{7} - \\sqrt{3}}$   (b) $\\frac{\\sqrt{5} + \\sqrt{2}}{\\sqrt{5} - \\sqrt{2}}$",
+                ans: "(a) $\\sqrt{7} + \\sqrt{3}$   (b) $\\frac{(\\sqrt{5}+\\sqrt{2})^2}{3} = \\frac{7 + 2\\sqrt{10}}{3}$."
+              },
+              {
+                q: "9. Geometry: A trapezium has parallel bases $\\sqrt{32}\\text{ cm}$ and $\\sqrt{50}\\text{ cm}$, and height $\\sqrt{18}\\text{ cm}$. Find its area.",
+                ans: "Area $= \\frac{1}{2}(4\\sqrt{2} + 5\\sqrt{2})(3\\sqrt{2}) = \\frac{1}{2}(9\\sqrt{2})(3\\sqrt{2}) = 27\\text{ cm}^2$."
+              },
+              {
+                q: "10. Creative Thinking: Prove that $\\frac{1}{\\sqrt{2}+1} + \\frac{1}{\\sqrt{3}+\\sqrt{2}} + \\frac{1}{\\sqrt{4}+\\sqrt{3}} = 1$.",
+                ans: "Rationalizing each term gives $(\\sqrt{2}-1) + (\\sqrt{3}-\\sqrt{2}) + (\\sqrt{4}-\\sqrt{3}) = -1 + 2 = 1$."
+              }
+            ]
+          },
+          {
+            id: "1-5",
+            title: "Laws of Exponents in Real Numbers",
+            pages: "Book pp. 25–30",
+            outcomes: [
+              "Apply the laws of integer exponents to real numbers and radicals.",
+              "Simplify exponential expressions with variable exponents.",
+              "Solve exponential equations in ℝ."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
+                  <h4 class="font-bold text-indigo-900 dark:text-indigo-200 mb-2">1. Laws of Integer Exponents ($a,b \\neq 0$)</h4>
+                  <ul class="list-disc pl-5 space-y-1 text-sm">
+                    <li>$a^m \\cdot a^n = a^{m+n}$ &nbsp;|&nbsp; $\\frac{a^m}{a^n} = a^{m-n}$ &nbsp;|&nbsp; $(a^m)^n = a^{mn}$</li>
+                    <li>$(ab)^n = a^n b^n$ &nbsp;|&nbsp; $\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n}$ &nbsp;|&nbsp; $a^0 = 1$ &nbsp;|&nbsp; $a^{-n} = \\frac{1}{a^n}$</li>
+                    <li>$(\\sqrt{a})^{2n} = a^n$ &nbsp;|&nbsp; $(\\sqrt[3]{a})^{3n} = a^n$</li>
+                  </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <h4 class="font-bold text-slate-900 dark:text-white mb-2">2. Exponential Equations ($a \\notin \\{-1,0,1\\}$)</h4>
+                  <p class="text-sm">If $a^x = a^y \\implies x = y$. If $a^x = 1 \\implies x = 0$.</p>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. $(\\sqrt{3})^4 = $ ..........",
+                options: ["$3$", "$9$", "$12$", "$81$"],
+                answer: 1,
+                explanation: "$(\\sqrt{3})^4 = 3^2 = 9$."
+              },
+              {
+                q: "2. $(\\sqrt{5})^{-2} = $ ..........",
+                options: ["$-5$", "$\\frac{1}{5}$", "$-\\frac{1}{5}$", "$25$"],
+                answer: 1,
+                explanation: "$\\frac{1}{(\\sqrt{5})^2} = \\frac{1}{5}$."
+              },
+              {
+                q: "3. $(\\sqrt{3} + \\sqrt{2})^5 (\\sqrt{3} - \\sqrt{2})^5 = $ ..........",
+                options: ["$1$", "$5$", "$25$", "$32$"],
+                answer: 0,
+                explanation: "$[(\\\\sqrt{3}+\\\\sqrt{2})(\\\\sqrt{3}-\\\\sqrt{2})]^5 = (3-2)^5 = 1^5 = 1$."
+              },
+              {
+                q: "4. Half of the number $2^{10}$ is ..........",
+                options: ["$2^5$", "$1^{10}$", "$2^9$", "$1^5$"],
+                answer: 2,
+                explanation: "$\\frac{2^{10}}{2^1} = 2^{10-1} = 2^9$."
+              },
+              {
+                q: "5. If $3^{x - 2} = 1$, then $x = $ ..........",
+                options: ["$0$", "$1$", "$2$", "$3$"],
+                answer: 2,
+                explanation: "$x - 2 = 0 \\implies x = 2$."
+              },
+              {
+                q: "6. If $5^x = 4$, then $5^{x + 1} = $ ..........",
+                options: ["$5$", "$9$", "$20$", "$45$"],
+                answer: 2,
+                explanation: "$5^{x+1} = 5^x \\times 5^1 = 4 \\times 5 = 20$."
+              }
+            ],
+            written: [
+              {
+                q: "7. Simplify: (a) $\\frac{6^n \\times 2^{2n}}{3^n \\times 8^n}$   (b) $\\frac{9^x \\times 4^{x+1}}{6^{2x}}$",
+                ans: "(a) $\\frac{2^n \\cdot 3^n \\cdot 2^{2n}}{3^n \\cdot 2^{3n}} = 1$   (b) $\\frac{3^{2x} \\cdot 2^{2x+2}}{2^{2x} \\cdot 3^{2x}} = 2^2 = 4$."
+              },
+              {
+                q: "8. Solve in $\\mathbb{R}$: (a) $(\\sqrt{3})^{x - 1} = 9$   (b) $\\left(\\frac{2}{3}\\right)^{x - 2} = \\frac{9}{4}$   (c) $5^{x^2 - 9} = 1$",
+                ans: "(a) $x - 1 = 4 \\implies \\{5\\}$   (b) $x - 2 = -2 \\implies \\{0\\}$   (c) $x^2 - 9 = 0 \\implies \\{3, -3\\}$."
+              },
+              {
+                q: "9. Biology & Creative Thinking: (a) Bacteria start at $2^3$ and double every hour. How many after $5$ hours? (b) If $3^x + 3^x + 3^x = 1$, find $x$.",
+                ans: "(a) $2^3 \\times 2^5 = 2^8 = 256$ bacteria.   (b) $3 \\cdot 3^x = 1 \\implies 3^{x+1} = 3^0 \\implies x = -1$."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        unitId: 2,
+        unitTitle: "Unit 2: Algebra",
+        unitColor: "emerald",
+        unitDescription: "Master all algebraic factorization techniques: GCF, simple & non-simple trinomials, special cases, and grouping.",
+        lessons: [
+          {
+            id: "2-1",
+            title: "Factorizing by Taking Out Greatest Common Factor (GCF)",
+            pages: "Book pp. 33–38",
+            outcomes: [
+              "Find the Greatest Common Factor (GCF) of algebraic terms.",
+              "Factorize expressions by taking out a monomial or binomial common factor.",
+              "Use GCF factorization to simplify numerical computations."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50">
+                  <h4 class="font-bold text-emerald-900 dark:text-emerald-200 mb-2">Steps to Factorize by GCF</h4>
+                  <ol class="list-decimal pl-5 space-y-1.5 text-sm">
+                    <li>Find the largest integer dividing all numerical coefficients.</li>
+                    <li>Take each variable common to <strong>all</strong> terms with its <strong>smallest exponent</strong>.</li>
+                    <li>Divide each term by the GCF: $ab + ac = a(b + c)$.</li>
+                    <li><strong>Binomial Factor:</strong> $a(x+y) + b(x+y) = (x+y)(a+b)$. Remember $(b - a) = -(a - b)$.</li>
+                  </ol>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. The GCF of the expression $6x^2 + 9x$ is ..........",
+                options: ["$3$", "$x$", "$3x$", "$3x^2$"],
+                answer: 2,
+                explanation: "GCF of $6$ and $9$ is $3$; smallest power of $x$ is $x^1$. GCF $= 3x$."
+              },
+              {
+                q: "2. $12a^3b^2 - 18a^2b^3 = 6a^2b^2($..........$)$",
+                options: ["$2a - 3b$", "$2a^2 - 3b^2$", "$6a - 12b$", "$2ab - 3$"],
+                answer: 0,
+                explanation: "Dividing each term by $6a^2b^2$ gives $2a - 3b$."
+              },
+              {
+                q: "3. If $a - b = 4$ and $x + y = 3$, then $a(x + y) - b(x + y) = $ ..........",
+                options: ["$7$", "$1$", "$12$", "$-12$"],
+                answer: 2,
+                explanation: "$(x + y)(a - b) = 3 \\times 4 = 12$."
+              },
+              {
+                q: "4. $5(x - 2) + y(2 - x) = (x - 2)($..........$)$",
+                options: ["$5 + y$", "$5 - y$", "$y - 5$", "$5y$"],
+                answer: 1,
+                explanation: "Since $(2 - x) = -(x - 2)$, we get $5(x - 2) - y(x - 2) = (x - 2)(5 - y)$."
+              },
+              {
+                q: "5. $75 \\times 17 + 75 \\times 3 = 75 \\times $ ..........",
+                options: ["$51$", "$14$", "$20$", "$75$"],
+                answer: 2,
+                explanation: "$75(17 + 3) = 75 \\times 20$."
+              }
+            ],
+            written: [
+              {
+                q: "6. Factorize completely: (a) $14x^3y^2 - 21x^2y^3 + 7x^2y^2$   (b) $4m(x - 3) - 7(3 - x)$   (c) $(x + 1)^2 + 5(x + 1)$",
+                ans: "(a) $7x^2y^2(2x - 3y + 1)$   (b) $(x - 3)(4m + 7)$   (c) $(x + 1)(x + 6)$."
+              },
+              {
+                q: "7. Calculate using GCF: (a) $48 \\times 65 + 48 \\times 35$   (b) $29 \\times 54 + 29 \\times 47 - 29$",
+                ans: "(a) $48(100) = 4800$   (b) $29(54 + 47 - 1) = 2900$."
+              },
+              {
+                q: "8. Geometry & Proof: (a) A rectangle has area $(6x^2 + 15x)\\text{ cm}^2$ and width $3x\\text{ cm}$. Find its perimeter at $x = 2$. (b) Prove that the sum of any 3 consecutive integers is divisible by $3$.",
+                ans: "(a) Length $= 2x + 5 = 9\\text{ cm}$, Width $= 6\\text{ cm}$, Perimeter $= 30\\text{ cm}$. (b) $n + (n+1) + (n+2) = 3(n+1)$."
+              }
+            ]
+          },
+          {
+            id: "2-2",
+            title: "Factorizing Trinomial",
+            pages: "Book pp. 39–45",
+            outcomes: [
+              "Factorize simple quadratic trinomials of the form x² + bx + c.",
+              "Factorize non-simple quadratic trinomials of the form ax² + bx + c (a ≠ 1)."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50">
+                  <h4 class="font-bold text-emerald-900 dark:text-emerald-200 mb-2">Simple & Non-Simple Trinomials</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Simple ($x^2 + bx + c$):</strong> Find $m, n$ where $mn = c$ and $m + n = b$. If $c > 0$, both have the sign of $b$. If $c < 0$, signs differ and the larger takes the sign of $b$.</li>
+                    <li><strong>Non-Simple ($ax^2 + bx + c$):</strong> Always take out any GCF first, then use the scissors (cross-product) method or split the middle term.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. $x^2 + 5x + 6 = (x + 2)($..........$)$",
+                options: ["$x + 3$", "$x - 3$", "$x + 4$", "$x - 4$"],
+                answer: 0,
+                explanation: "$2 \\times 3 = 6$ and $2 + 3 = 5$."
+              },
+              {
+                q: "2. $x^2 - 7x + 12 = $ ..........",
+                options: ["$(x - 6)(x - 2)$", "$(x - 3)(x - 4)$", "$(x + 3)(x + 4)$", "$(x - 12)(x + 1)$"],
+                answer: 1,
+                explanation: "$(-3)(-4) = 12$ and $-3 + (-4) = -7$."
+              },
+              {
+                q: "3. If $x^2 + kx + 10$ is factorizable, then $k$ can equal ..........",
+                options: ["$3$", "$5$", "$7$", "$10$"],
+                answer: 2,
+                explanation: "$10 = 2 \\times 5$ and $2 + 5 = 7$."
+              },
+              {
+                q: "4. $2x^2 + 5x + 2 = (2x + 1)($..........$)$",
+                options: ["$x + 1$", "$x + 2$", "$2x + 2$", "$x - 2$"],
+                answer: 1,
+                explanation: "$(2x + 1)(x + 2) = 2x^2 + 4x + x + 2 = 2x^2 + 5x + 2$."
+              },
+              {
+                q: "5. $3x^2 - 7x - 6 = $ ..........",
+                options: ["$(3x + 2)(x - 3)$", "$(3x - 2)(x + 3)$", "$(3x - 3)(x + 2)$", "$(3x + 3)(x - 2)$"],
+                answer: 0,
+                explanation: "$(3x + 2)(x - 3) = 3x^2 - 9x + 2x - 6 = 3x^2 - 7x - 6$."
+              }
+            ],
+            written: [
+              {
+                q: "6. Factorize completely: (a) $x^2 - 5xy - 24y^2$   (b) $2x^2 - 14x + 20$   (c) $6x^2 - 7x - 5$   (d) $6x^3 + 21x^2 + 18x$",
+                ans: "(a) $(x - 8y)(x + 3y)$   (b) $2(x - 5)(x - 2)$   (c) $(3x - 5)(2x + 1)$   (d) $3x(2x + 3)(x + 2)$."
+              },
+              {
+                q: "7. Geometry: A rectangle has area $(2x^2 + 9x + 10)\\text{ cm}^2$. Find its dimensions in terms of $x$ and its perimeter at $x = 3$.",
+                ans: "$(2x + 5)(x + 2) \\implies$ Length $= 11\\text{ cm}$, Width $= 5\\text{ cm}$, Perimeter $= 32\\text{ cm}$."
+              }
+            ]
+          },
+          {
+            id: "2-3",
+            title: "Factorizing Special Cases",
+            pages: "Book pp. 46–52",
+            outcomes: [
+              "Factorize Perfect Square Trinomials.",
+              "Factorize Difference of Two Squares.",
+              "Factorize Sum and Difference of Two Cubes."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50">
+                  <h4 class="font-bold text-emerald-900 dark:text-emerald-200 mb-2">Key Algebraic Identities</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Perfect Square Trinomial:</strong> $a^2 \\pm 2ab + b^2 = (a \\pm b)^2$. Middle term $= \\pm 2\\sqrt{\\text{1st}}\\sqrt{\\text{3rd}}$.</li>
+                    <li><strong>Difference of Two Squares:</strong> $a^2 - b^2 = (a - b)(a + b)$.</li>
+                    <li><strong>Sum of Two Cubes:</strong> $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$.</li>
+                    <li><strong>Difference of Two Cubes:</strong> $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. If $x^2 + kx + 36$ is a perfect square, then $k = $ ..........",
+                options: ["$6$", "$12$", "$\\pm 6$", "$\\pm 12$"],
+                answer: 3,
+                explanation: "$k = \\pm 2(1)(6) = \\pm 12$."
+              },
+              {
+                q: "2. If $4x^2 - 12x + c$ is a perfect square, then $c = $ ..........",
+                options: ["$3$", "$9$", "$-9$", "$36$"],
+                answer: 1,
+                explanation: "$c = \\frac{(-12)^2}{4(4)} = \\frac{144}{16} = 9$."
+              },
+              {
+                q: "3. $x^3 - 8 = (x - 2)($..........$)$",
+                options: ["$x^2 + 2x + 4$", "$x^2 - 2x + 4$", "$x^2 + 4x + 4$", "$x^2 - 4$"],
+                answer: 0,
+                explanation: "Difference of cubes: $(x - 2)(x^2 + 2x + 4)$."
+              },
+              {
+                q: "4. If $x^2 - y^2 = 24$ and $x + y = 6$, then $x - y = $ ..........",
+                options: ["$4$", "$18$", "$30$", "$144$"],
+                answer: 0,
+                explanation: "$(x + y)(x - y) = 24 \\implies 6(x - y) = 24 \\implies x - y = 4$."
+              },
+              {
+                q: "5. $(99)^2 - 1 = $ ..........",
+                options: ["$9800$", "$9900$", "$9801$", "$10000$"],
+                answer: 0,
+                explanation: "$(99 - 1)(99 + 1) = 98 \\times 100 = 9800$."
+              }
+            ],
+            written: [
+              {
+                q: "6. Factorize completely: (a) $x^4 - 16$   (b) $(x + 3)^2 - 25$   (c) $25a^2 - 20ab + 4b^2$   (d) $2x^3 - 54$",
+                ans: "(a) $(x-2)(x+2)(x^2+4)$   (b) $(x-2)(x+8)$   (c) $(5a - 2b)^2$   (d) $2(x - 3)(x^2 + 3x + 9)$."
+              },
+              {
+                q: "7. Creative Thinking: If $x + y = 5$ and $xy = 6$, find the numerical value of $x^3 + y^3$.",
+                ans: "$x^3 + y^3 = (x+y)[(x+y)^2 - 3xy] = 5[25 - 18] = 35$."
+              }
+            ]
+          },
+          {
+            id: "2-4",
+            title: "Factorizing by Grouping",
+            pages: "Book pp. 53–59",
+            outcomes: [
+              "Factorize four-term polynomials using 2 + 2 grouping.",
+              "Factorize four-term polynomials using 3 + 1 grouping (perfect square minus a square)."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50">
+                  <h4 class="font-bold text-emerald-900 dark:text-emerald-200 mb-2">Two Grouping Patterns</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Pattern 1 (2 + 2 Grouping):</strong> $ax + ay + bx + by = a(x+y) + b(x+y) = (x+y)(a+b)$.</li>
+                    <li><strong>Pattern 2 (3 + 1 Grouping):</strong> Group three terms into a perfect square trinomial, then apply difference of two squares: $(x^2 + 2xy + y^2) - z^2 = (x + y)^2 - z^2 = (x + y - z)(x + y + z)$.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. $x^3 + x^2 + x + 1 = (x + 1)($..........$)$",
+                options: ["$x^2 - 1$", "$x^2 + 1$", "$x^2 + x$", "$x + 1$"],
+                answer: 1,
+                explanation: "$x^2(x + 1) + 1(x + 1) = (x + 1)(x^2 + 1)$."
+              },
+              {
+                q: "2. $x^2 + 6x + 9 - y^2 = (x + 3 - y)($..........$)$",
+                options: ["$x - 3 + y$", "$x + 3 + y$", "$x - 3 - y$", "$x + 3 - y$"],
+                answer: 1,
+                explanation: "$(x + 3)^2 - y^2 = (x + 3 - y)(x + 3 + y)$."
+              },
+              {
+                q: "3. If $x + y = 4$ and $a - b = 5$, then $ax - bx + ay - by = $ ..........",
+                options: ["$9$", "$1$", "$20$", "$-20$"],
+                answer: 2,
+                explanation: "$x(a - b) + y(a - b) = (a - b)(x + y) = 5 \\times 4 = 20$."
+              },
+              {
+                q: "4. $2ab - 10b + 3a - 15 = (a - 5)($..........$)$",
+                options: ["$2b - 3$", "$2b + 3$", "$3b + 2$", "$6b$"],
+                answer: 1,
+                explanation: "$2b(a - 5) + 3(a - 5) = (a - 5)(2b + 3)$."
+              }
+            ],
+            written: [
+              {
+                q: "5. Factorize completely: (a) $6xy - 9x + 4y - 6$   (b) $a^2 - 10a + 25 - 9b^2$   (c) $16 - x^2 - 6x - 9$",
+                ans: "(a) $(2y - 3)(3x + 2)$   (b) $(a - 5 - 3b)(a - 5 + 3b)$   (c) $16 - (x + 3)^2 = (1 - x)(7 + x)$."
+              },
+              {
+                q: "6. Creative Thinking: Factorize completely: $x^3 - 8 + 3x^2 - 6x$.",
+                ans: "$(x-2)(x^2+2x+4) + 3x(x-2) = (x-2)(x^2+5x+4) = (x-2)(x+4)(x+1)$."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        unitId: 3,
+        unitTitle: "Unit 3: Geometry",
+        unitColor: "amber",
+        unitDescription: "Explore congruence, Pythagoras' theorem, triangle medians, isosceles triangle properties, and polygon angles.",
+        lessons: [
+          {
+            id: "3-1",
+            title: "Congruence",
+            pages: "Book pp. 62–69",
+            outcomes: [
+              "Identify the 4 cases of triangle congruence: SAS, ASA, SSS, and RHS.",
+              "Write structured geometric proofs using congruent triangles."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50">
+                  <h4 class="font-bold text-amber-900 dark:text-amber-200 mb-2">Four Cases of Triangle Congruence</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>SAS:</strong> Two sides and the included angle.</li>
+                    <li><strong>ASA:</strong> Two angles and the included side.</li>
+                    <li><strong>SSS:</strong> All three corresponding sides equal.</li>
+                    <li><strong>RHS:</strong> Right angle, hypotenuse, and one side.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. If $\\triangle ABC \\equiv \\triangle XYZ$ and $m(\\angle A) + m(\\angle B) = 110^\\circ$, then $m(\\angle Z) = $ ..........",
+                options: ["$110^\\circ$", "$70^\\circ$", "$55^\\circ$", "$35^\\circ$"],
+                answer: 1,
+                explanation: "$m(\\angle C) = 180^\\circ - 110^\\circ = 70^\\circ$, and $\\angle Z \\equiv \\angle C$."
+              },
+              {
+                q: "2. If $\\triangle ABC \\equiv \\triangle DEF$, $AB = 5\\text{ cm}$, $BC = 6\\text{ cm}$, and perimeter of $\\triangle DEF = 18\\text{ cm}$, then $DF = $ ..........",
+                options: ["$5\\text{ cm}$", "$6\\text{ cm}$", "$7\\text{ cm}$", "$11\\text{ cm}$"],
+                answer: 2,
+                explanation: "$DF = AC = 18 - (5 + 6) = 7\\text{ cm}$."
+              },
+              {
+                q: "3. Two right-angled triangles are congruent if the .......... and a side of one triangle equal their counterparts.",
+                options: ["angle", "perimeter", "hypotenuse", "area"],
+                answer: 2,
+                explanation: "By the RHS (Right-Hypotenuse-Side) congruence case."
+              }
+            ],
+            written: [
+              {
+                q: "4. Proof: $\\overline{AC} \\cap \\overline{BD} = \\{M\\}$, where $AM = CM$ and $BM = DM$. Prove that $\\overline{AB} // \\overline{CD}$.",
+                ans: "$\\triangle AMB \\equiv \\triangle CMD$ (SAS, using vertically opposite angles at $M$) $\\implies m(\\angle A) = m(\\angle C)$ (alternate interior) $\\implies \\overline{AB} // \\overline{CD}$."
+              },
+              {
+                q: "5. Creative Thinking: In $\\triangle ABC$, $\\overline{AD} \\perp \\overline{BC}$ and $BD = DC$. If perimeter of $\\triangle ABD$ is $24\\text{ cm}$ and $AD = 8\\text{ cm}$, find perimeter of $\\triangle ABC$.",
+                ans: "$\\triangle ABD \\equiv \\triangle ACD$ (SAS) $\\implies AB + BD = 24 - 8 = 16\\text{ cm}$. Perimeter of $\\triangle ABC = 16 + 16 = 32\\text{ cm}$."
+              }
+            ]
+          },
+          {
+            id: "3-2",
+            title: "Pythagoras' Theorem and Its Converse",
+            pages: "Book pp. 70–77",
+            outcomes: [
+              "Calculate unknown side lengths in right-angled triangles.",
+              "Prove right angles using the Converse of Pythagoras' Theorem.",
+              "Classify triangles as acute, right, or obtuse using side squares."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50">
+                  <h4 class="font-bold text-amber-900 dark:text-amber-200 mb-2">Pythagoras & Triangle Angle Type ($c$ = longest side)</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Right-Angled:</strong> $c^2 = a^2 + b^2$ (Hypotenuse $= \\sqrt{a^2+b^2}$, Leg $= \\sqrt{c^2-b^2}$).</li>
+                    <li><strong>Obtuse-Angled:</strong> $c^2 > a^2 + b^2$.</li>
+                    <li><strong>Acute-Angled:</strong> $c^2 < a^2 + b^2$.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. In $\\triangle ABC$, $m(\\angle B) = 90^\\circ$, $AB = 6\\text{ cm}$, $BC = 8\\text{ cm}$, then $AC = $ ..........",
+                options: ["$10\\text{ cm}$", "$14\\text{ cm}$", "$28\\text{ cm}$", "$100\\text{ cm}$"],
+                answer: 0,
+                explanation: "$AC = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\text{ cm}$."
+              },
+              {
+                q: "2. Which set of lengths forms a right-angled triangle?",
+                options: ["$3, 4, 6$", "$5, 12, 13$", "$4, 5, 6$", "$2, 3, 4$"],
+                answer: 1,
+                explanation: "$5^2 + 12^2 = 25 + 144 = 169 = 13^2$."
+              },
+              {
+                q: "3. In $\\triangle ABC$, if $AB = 7\\text{ cm}$, $BC = 8\\text{ cm}$, and $AC = 9\\text{ cm}$, then the triangle is ..........",
+                options: ["right-angled", "obtuse-angled", "acute-angled", "equilateral"],
+                answer: 2,
+                explanation: "$9^2 = 81 < 7^2 + 8^2 = 113 \\implies$ acute-angled."
+              },
+              {
+                q: "4. A rhombus has diagonals of lengths $12\\text{ cm}$ and $16\\text{ cm}$. Its side length is ..........",
+                options: ["$10\\text{ cm}$", "$20\\text{ cm}$", "$14\\text{ cm}$", "$28\\text{ cm}$"],
+                answer: 0,
+                explanation: "Half-diagonals are $6$ and $8$: $\\sqrt{6^2 + 8^2} = 10\\text{ cm}$."
+              }
+            ],
+            written: [
+              {
+                q: "5. In quadrilateral $ABCD$, $m(\\angle B) = 90^\\circ$, $AB = 9\\text{ cm}$, $BC = 12\\text{ cm}$, $CD = 8\\text{ cm}$, $AD = 17\\text{ cm}$. Prove $m(\\angle ACD) = 90^\\circ$ and find Area($ABCD$).",
+                ans: "$AC = \\sqrt{9^2+12^2} = 15\\text{ cm}$. $15^2 + 8^2 = 289 = 17^2 \\implies m(\\angle ACD) = 90^\\circ$. Area $= \\frac{1}{2}(9)(12) + \\frac{1}{2}(15)(8) = 54 + 60 = 114\\text{ cm}^2$."
+              },
+              {
+                q: "6. Architecture: A $5\\text{ m}$ ladder has its foot $3\\text{ m}$ from a wall. If its top slips down $1\\text{ m}$, how far does its foot slide away?",
+                ans: "Initial height $= 4\\text{ m} \\to$ New height $= 3\\text{ m} \\to$ New base $= 4\\text{ m}$. Slides away by $4 - 3 = 1\\text{ m}$."
+              }
+            ]
+          },
+          {
+            id: "3-3",
+            title: "Applications of Parallelism",
+            pages: "Book pp. 78–82",
+            outcomes: [
+              "Apply the theorem of parallel lines cutting equal intercepts.",
+              "Apply the Midpoint Theorem in a triangle and its corollary."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50">
+                  <h4 class="font-bold text-amber-900 dark:text-amber-200 mb-2">The Midpoint Theorem</h4>
+                  <p class="text-sm">The line segment joining the midpoints of two sides of a triangle is <strong>parallel to the third side</strong> and equals <strong>half its length</strong> ($DE = \\frac{1}{2}BC$). Also, a ray from the midpoint of one side parallel to another side bisects the third side.</p>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. In $\\triangle ABC$, $D$ and $E$ are midpoints of $\\overline{AB}$ and $\\overline{AC}$. If $BC = 12\\text{ cm}$, then $DE = $ ..........",
+                options: ["$24\\text{ cm}$", "$6\\text{ cm}$", "$4\\text{ cm}$", "$12\\text{ cm}$"],
+                answer: 1,
+                explanation: "$DE = \\frac{1}{2}BC = \\frac{1}{2}(12) = 6\\text{ cm}$."
+              },
+              {
+                q: "2. If $X, Y, Z$ are the midpoints of the sides of $\\triangle ABC$ whose perimeter is $24\\text{ cm}$, then the perimeter of $\\triangle XYZ = $ ..........",
+                options: ["$48\\text{ cm}$", "$12\\text{ cm}$", "$8\\text{ cm}$", "$6\\text{ cm}$"],
+                answer: 1,
+                explanation: "Each side of $\\triangle XYZ$ is half the opposite side of $\\triangle ABC$, so perimeter $= \\frac{1}{2}(24) = 12\\text{ cm}$."
+              }
+            ],
+            written: [
+              {
+                q: "3. Proof: $X, Y, Z, L$ are the midpoints of sides $\\overline{AB}, \\overline{BC}, \\overline{CD}, \\overline{DA}$ of quadrilateral $ABCD$. Prove $XYZL$ is a parallelogram.",
+                ans: "Draw diagonal $\\overline{AC}$. In $\\triangle ABC$, $\\overline{XY} // \\overline{AC}$ and $XY = \\frac{1}{2}AC$. In $\\triangle ADC$, $\\overline{LZ} // \\overline{AC}$ and $LZ = \\frac{1}{2}AC$. Thus $\\overline{XY} // \\overline{LZ}$ and $XY = LZ$."
+              }
+            ]
+          },
+          {
+            id: "3-4",
+            title: "Medians of the Triangle",
+            pages: "Book pp. 83–88",
+            outcomes: [
+              "Apply the 1:2 centroid ratio on triangle medians.",
+              "Apply the median to the hypotenuse theorem and the 30°-60°-90° triangle property."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50">
+                  <h4 class="font-bold text-amber-900 dark:text-amber-200 mb-2">Key Theorems on Medians</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Centroid Ratio:</strong> Divides each median in the ratio $1 : 2$ from the base ($2 : 1$ from the vertex).</li>
+                    <li><strong>Right Triangle Median:</strong> The median drawn from the right-angle vertex equals <strong>half the hypotenuse</strong>.</li>
+                    <li><strong>$30^\\circ$ Angle Corollary:</strong> The side opposite a $30^\\circ$ angle in a right triangle equals <strong>half the hypotenuse</strong>.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. The point of intersection of medians divides each median in the ratio .......... from the base.",
+                options: ["$2 : 1$", "$1 : 2$", "$1 : 3$", "$3 : 1$"],
+                answer: 1,
+                explanation: "It divides each median $1 : 2$ from the base ($2 : 1$ from the vertex)."
+              },
+              {
+                q: "2. If $\\overline{AD}$ is a median of length $9\\text{ cm}$ and $M$ is the centroid, then $AM = $ ..........",
+                options: ["$3\\text{ cm}$", "$4.5\\text{ cm}$", "$6\\text{ cm}$", "$18\\text{ cm}$"],
+                answer: 2,
+                explanation: "$AM = \\frac{2}{3}AD = \\frac{2}{3}(9) = 6\\text{ cm}$."
+              },
+              {
+                q: "3. In $\\triangle ABC$, $m(\\angle B) = 90^\\circ$, $AC = 10\\text{ cm}$, and $\\overline{BD}$ is a median, then $BD = $ ..........",
+                options: ["$20\\text{ cm}$", "$10\\text{ cm}$", "$5\\text{ cm}$", "$2.5\\text{ cm}$"],
+                answer: 2,
+                explanation: "Median to the hypotenuse $= \\frac{1}{2}(10) = 5\\text{ cm}$."
+              },
+              {
+                q: "4. In right $\\triangle XYZ$ at $Y$, $m(\\angle Z) = 30^\\circ$ and $XZ = 14\\text{ cm}$, then $XY = $ ..........",
+                options: ["$7\\text{ cm}$", "$14\\text{ cm}$", "$28\\text{ cm}$", "$7\\sqrt{3}\\text{ cm}$"],
+                answer: 0,
+                explanation: "Side opposite $30^\\circ$ is half the hypotenuse: $\\frac{1}{2}(14) = 7\\text{ cm}$."
+              }
+            ],
+            written: [
+              {
+                q: "5. In $\\triangle ABC$, medians $\\overline{AD}$ and $\\overline{BE}$ intersect at $M$. If $AD = 12\\text{ cm}$, $BE = 9\\text{ cm}$, $AB = 10\\text{ cm}$, find Perimeter($\\triangle AMB$).",
+                ans: "$AM = \\frac{2}{3}(12) = 8\\text{ cm}$, $BM = \\frac{2}{3}(9) = 6\\text{ cm}$. Perimeter $= 8 + 6 + 10 = 24\\text{ cm}$."
+              },
+              {
+                q: "6. Creative Thinking: In right $\\triangle ABC$ at $B$, hypotenuse $AC = 18\\text{ cm}$ and $M$ is the centroid. Find $BM$.",
+                ans: "Median $BD = \\frac{1}{2}(18) = 9\\text{ cm} \\implies BM = \\frac{2}{3}(9) = 6\\text{ cm}$."
+              }
+            ]
+          },
+          {
+            id: "3-5",
+            title: "Isosceles Triangle",
+            pages: "Book pp. 89–96",
+            outcomes: [
+              "Apply the Isosceles Triangle Theorem and its converse.",
+              "Apply properties of equilateral triangles and symmetry lines."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50">
+                  <h4 class="font-bold text-amber-900 dark:text-amber-200 mb-2">Isosceles & Equilateral Properties</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li>Base angles of an isosceles triangle are congruent ($AB = AC \\iff m(\\angle B) = m(\\angle C)$).</li>
+                    <li>An isosceles triangle with a $60^\\circ$ angle is <strong>equilateral</strong> (each angle $= 60^\\circ$, $3$ axes of symmetry).</li>
+                    <li>The median from the vertex angle of an isosceles triangle bisects the vertex angle and is perpendicular to the base.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. In $\\triangle ABC$, if $AB = AC$ and $m(\\angle A) = 70^\\circ$, then $m(\\angle B) = $ ..........",
+                options: ["$70^\\circ$", "$55^\\circ$", "$110^\\circ$", "$40^\\circ$"],
+                answer: 1,
+                explanation: "$m(\\angle B) = \\frac{180^\\circ - 70^\\circ}{2} = 55^\\circ$."
+              },
+              {
+                q: "2. The measure of each exterior angle of an equilateral triangle equals ..........",
+                options: ["$60^\\circ$", "$90^\\circ$", "$120^\\circ$", "$180^\\circ$"],
+                answer: 2,
+                explanation: "$180^\\circ - 60^\\circ = 120^\\circ$."
+              },
+              {
+                q: "3. If two sides of an isosceles triangle are $4\\text{ cm}$ and $9\\text{ cm}$, the third side is ..........",
+                options: ["$4\\text{ cm}$", "$9\\text{ cm}$", "$5\\text{ cm}$", "$13\\text{ cm}$"],
+                answer: 1,
+                explanation: "By triangle inequality ($4 + 4 < 9$), the third side must be $9\\text{ cm}$."
+              }
+            ],
+            written: [
+              {
+                q: "4. In $\\triangle ABC$, $AB = AC$, $\\overline{AD} \\perp \\overline{BC}$, $AB = 10\\text{ cm}$, $BC = 12\\text{ cm}$. Find $AD$ and Area($\\triangle ABC$).",
+                ans: "$BD = 6\\text{ cm} \\implies AD = \\sqrt{10^2 - 6^2} = 8\\text{ cm}$. Area $= \\frac{1}{2}(12)(8) = 48\\text{ cm}^2$."
+              }
+            ]
+          },
+          {
+            id: "3-6",
+            title: "Interior and Exterior Angles of Polygons",
+            pages: "Book pp. 97–103",
+            outcomes: [
+              "Calculate the sum of interior angles of convex polygons.",
+              "Find interior, exterior angles, and number of sides of regular polygons."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50">
+                  <h4 class="font-bold text-amber-900 dark:text-amber-200 mb-2">Polygon Angle Formulas ($n$ sides)</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Sum of Interior Angles:</strong> $(n - 2) \\times 180^\\circ$</li>
+                    <li><strong>Sum of Exterior Angles:</strong> Always $360^\\circ$</li>
+                    <li><strong>Total Diagonals:</strong> $\\frac{n(n - 3)}{2}$</li>
+                    <li><strong>Regular Polygon:</strong> Exterior angle $= \\frac{360^\\circ}{n}$; Interior angle $= 180^\\circ - \\frac{360^\\circ}{n}$.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. The sum of the interior angles of a convex hexagon is ..........",
+                options: ["$540^\\circ$", "$720^\\circ$", "$900^\\circ$", "$1080^\\circ$"],
+                answer: 1,
+                explanation: "$(6 - 2) \\times 180^\\circ = 720^\\circ$."
+              },
+              {
+                q: "2. The measure of each interior angle of a regular octagon is ..........",
+                options: ["$108^\\circ$", "$120^\\circ$", "$135^\\circ$", "$144^\\circ$"],
+                answer: 2,
+                explanation: "$180^\\circ - \\frac{360^\\circ}{8} = 180^\\circ - 45^\\circ = 135^\\circ$."
+              },
+              {
+                q: "3. If an exterior angle of a regular polygon is $40^\\circ$, the number of sides is ..........",
+                options: ["$6$", "$8$", "$9$", "$10$"],
+                answer: 2,
+                explanation: "$n = \\frac{360^\\circ}{40^\\circ} = 9$ sides."
+              },
+              {
+                q: "4. The total number of diagonals of a heptagon ($7$ sides) is ..........",
+                options: ["$7$", "$14$", "$21$", "$28$"],
+                answer: 1,
+                explanation: "$\\frac{7(7 - 3)}{2} = 14$ diagonals."
+              }
+            ],
+            written: [
+              {
+                q: "5. Find the number of sides of a convex polygon whose interior angles sum to $1440^\\circ$.",
+                ans: "$(n - 2) \\times 180^\\circ = 1440^\\circ \\implies n - 2 = 8 \\implies n = 10$ sides."
+              },
+              {
+                q: "6. Art & Tiling: Explain why regular hexagons tile a floor without gaps while regular pentagons cannot.",
+                ans: "Hexagon interior angle is $120^\\circ$ ($360 \\div 120 = 3$, exact). Pentagon interior angle is $108^\\circ$ ($360 \\div 108 = 3.\\overline{3}$, leaving a $36^\\circ$ gap)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        unitId: 4,
+        unitTitle: "Unit 4: Statistics",
+        unitColor: "rose",
+        unitDescription: "Construct ascending cumulative frequency tables and calculate Mean, Median, and Mode for grouped data.",
+        lessons: [
+          {
+            id: "4-1",
+            title: "Ascending Cumulative Frequency Table & Graph",
+            pages: "Book pp. 106–111",
+            outcomes: [
+              "Construct an Ascending Cumulative Frequency Table.",
+              "Graph the Ascending Cumulative Frequency Curve (Ogive) and find the Median."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/50">
+                  <h4 class="font-bold text-rose-900 dark:text-rose-200 mb-2">Cumulative Frequency & Median</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li>Use upper boundaries ("Less than ..."). Always starts at $0$ and ends at $\\sum f$ (total frequency).</li>
+                    <li><strong>Order of the Median:</strong> $\\frac{\\sum f}{2}$. Locate this on the vertical axis, move horizontally to the curve, and drop down to read the <strong>Median</strong>.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. In an ascending cumulative frequency table, the first cumulative frequency starts with ..........",
+                options: ["$1$", "$0$", "$10$", "total frequency"],
+                answer: 1,
+                explanation: "There are $0$ values strictly less than the lower bound of the first interval."
+              },
+              {
+                q: "2. If the total frequency of a distribution is $60$, then the order of the median is ..........",
+                options: ["$15$", "$30$", "$60$", "$120$"],
+                answer: 1,
+                explanation: "$\\text{Order of Median} = \\frac{60}{2} = 30$."
+              },
+              {
+                q: "3. If the median point on the curve is $(28, 25)$, then the median equals ..........",
+                options: ["$25$", "$28$", "$50$", "$53$"],
+                answer: 1,
+                explanation: "The x-coordinate ($28$) gives the value of the median on the horizontal axis."
+              }
+            ],
+            written: [
+              {
+                q: "4. Daily wages of $50$ workers: $100-$ (6), $120-$ (10), $140-$ (16), $160-$ (12), $180-$ (6). Form the ascending cumulative frequency table and find the percentage earning less than $160\\text{ EGP}$.",
+                ans: "Less than 100: 0 | <120: 6 | <140: 16 | <160: 32 | <180: 44 | <200: 50. Percentage earning $<160 = \\frac{32}{50} \\times 100\\% = 64\\%$. Median $\\approx 151.25\\text{ EGP}$."
+              }
+            ]
+          },
+          {
+            id: "4-2",
+            title: "Measurements of Central Tendency with Intervals",
+            pages: "Book pp. 112–117",
+            outcomes: [
+              "Calculate the Arithmetic Mean (x̄) of grouped frequency tables.",
+              "Estimate the Mode graphically using a Histogram."
+            ],
+            summaryHTML: `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/50">
+                  <h4 class="font-bold text-rose-900 dark:text-rose-200 mb-2">Mean & Mode Formulas</h4>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Interval Center ($x$):</strong> $\\frac{\\text{Lower Limit} + \\text{Upper Limit}}{2}$.</li>
+                    <li><strong>Arithmetic Mean ($\\bar{x}$):</strong> $\\bar{x} = \\frac{\\sum (x \\cdot f)}{\\sum f}$.</li>
+                    <li><strong>Graphical Mode:</strong> Draw a Histogram, connect top corners of the tallest bar (modal interval) diagonally to the adjacent bars, and drop a perpendicular from their intersection to the horizontal axis.</li>
+                  </ul>
+                </div>
+              </div>
+            `,
+            mcqs: [
+              {
+                q: "1. The center of the interval $20 - 30$ is ..........",
+                options: ["$10$", "$20$", "$25$", "$50$"],
+                answer: 2,
+                explanation: "$\\frac{20 + 30}{2} = 25$."
+              },
+              {
+                q: "2. If $\\sum (x \\cdot f) = 600$ and $\\sum f = 30$, then the arithmetic mean equals ..........",
+                options: ["$20$", "$30$", "$570$", "$18000$"],
+                answer: 0,
+                explanation: "$\\bar{x} = \\frac{600}{30} = 20$."
+              },
+              {
+                q: "3. The graph used to determine the mode of a frequency distribution with intervals is the ..........",
+                options: ["cumulative curve", "frequency polygon", "histogram", "pie chart"],
+                answer: 2,
+                explanation: "The mode is estimated graphically from a histogram."
+              }
+            ],
+            written: [
+              {
+                q: "4. Calculate the arithmetic mean: Intervals $10-$ (4), $20-$ (6), $30-$ (10), $40-$ (6), $50-$ (4). Total $= 30$.",
+                ans: "Centers: $15, 25, 35, 45, 55$. $\\sum(x \\cdot f) = 60 + 150 + 350 + 270 + 220 = 1050$. Mean $= \\frac{1050}{30} = 35$."
+              },
+              {
+                q: "5. Find $k$ if Mean $= 26$: Intervals $10-$ (3), $20-$ ($k$), $30-$ (5), $40-$ (2).",
+                ans: "$\\frac{15(3) + 25k + 35(5) + 45(2)}{10 + k} = 26 \\implies \\frac{310 + 25k}{10 + k} = 26 \\implies 310 + 25k = 260 + 26k \\implies k = 50$."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE (IN-MEMORY)
+    // =========================================================================
+    const state = {
+      studentName: '',
+      studentClass: '',
+      view: 'overview', // 'overview' | 'lesson'
+      activeLessonId: '1-1',
+      activeTab: 'summary', // 'summary' | 'quiz' | 'practice'
+      completedLessons: new Set(),
+      quizAnswers: {}, // { "1-1_0": 2, ... }
+      revealedWritten: new Set(), // Set of "1-1_0"
+      searchQuery: ''
+    };
+
+    function openWelcomeModal() {
+      const modal = document.getElementById('welcome-modal');
+      document.getElementById('student-name-input').value = state.studentName;
+      document.getElementById('student-class-input').value = state.studentClass;
+      modal.classList.remove('hidden');
+    }
+
+    function updateStudentBadge() {
+      const badgeBtn = document.getElementById('student-badge-btn');
+      const infoSpan = document.getElementById('header-student-info');
+      if (state.studentName && state.studentClass) {
+        infoSpan.textContent = `${state.studentName} • ${state.studentClass}`;
+        badgeBtn.classList.remove('hidden');
+        badgeBtn.classList.add('flex');
+      }
+    }
+
+    // Flatten lessons helper
+    const ALL_LESSONS = CURRICULUM.flatMap(u =>
+      u.lessons.map(l => ({ ...l, unitId: u.unitId, unitTitle: u.unitTitle, unitColor: u.unitColor }))
+    );
+
+    // =========================================================================
+    // RENDER & MATH HELPER
+    // =========================================================================
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    function updateProgressUI() {
+      const count = state.completedLessons.size;
+      const total = ALL_LESSONS.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('header-progress-text').textContent = `${count} / ${total} Mastered`;
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // SIDEBAR RENDERING
+    // =========================================================================
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      let html = '';
+      CURRICULUM.forEach(unit => {
+        const filteredLessons = unit.lessons.filter(l =>
+          !q ||
+          l.id.toLowerCase().includes(q) ||
+          l.title.toLowerCase().includes(q) ||
+          unit.unitTitle.toLowerCase().includes(q) ||
+          l.outcomes.some(o => o.toLowerCase().includes(q))
+        );
+
+        if (filteredLessons.length === 0) return;
+
+        html += `
+          <div class="space-y-1">
+            <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              ${unit.unitTitle}
+            </div>
+            <div class="space-y-1">
+              ${filteredLessons.map(lesson => {
+                const isActive = state.view === 'lesson' && state.activeLessonId === lesson.id;
+                const isDone = state.completedLessons.has(lesson.id);
+                return `
+                  <button
+                    onclick="selectLesson('${lesson.id}')"
+                    class="w-full text-left px-3 py-2.5 rounded-xl text-sm flex items-center justify-between gap-2 transition ${
+                      isActive
+                        ? 'bg-indigo-600 text-white font-semibold shadow-sm'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80'
+                    }"
+                  >
+                    <span class="truncate">
+                      <span class="font-bold mr-1.5 ${isActive ? 'text-indigo-200' : 'text-indigo-600 dark:text-indigo-400'}">${lesson.id}</span>
+                      ${lesson.title}
+                    </span>
+                    ${
+                      isDone
+                        ? `<span class="shrink-0 w-5 h-5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400'} flex items-center justify-center text-xs font-bold">✓</span>`
+                        : ''
+                    }
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = `<div class="p-4 text-center text-sm text-slate-500">No lessons match "${state.searchQuery}".</div>`;
+      }
+
+      nav.innerHTML = html;
+
+      // Highlight overview button
+      const ovBtn = document.getElementById('nav-overview-btn');
+      if (state.view === 'overview') {
+        ovBtn.className = "w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition";
+      } else {
+        ovBtn.className = "w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+      }
+    }
+
+    // =========================================================================
+    // VIEW CONTROLLERS
+    // =========================================================================
+    function closeMobileSidebar() {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      sb.classList.add('-translate-x-full');
+      bd.classList.add('hidden');
+    }
+
+    function showOverview() {
+      state.view = 'overview';
+      closeMobileSidebar();
+      renderSidebar();
+      renderOverview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectLesson(lessonId, tab = 'summary') {
+      state.view = 'lesson';
+      state.activeLessonId = lessonId;
+      state.activeTab = tab;
+      closeMobileSidebar();
+      renderSidebar();
+      renderLesson();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      renderLesson();
+    }
+
+    function toggleComplete(lessonId) {
+      if (state.completedLessons.has(lessonId)) {
+        state.completedLessons.delete(lessonId);
+        showToast(`Lesson ${lessonId} marked as in-progress`);
+      } else {
+        state.completedLessons.add(lessonId);
+        showToast(`Lesson ${lessonId} mastered! Keep going!`);
+      }
+      updateProgressUI();
+      renderSidebar();
+      if (state.view === 'lesson') renderLesson();
+      else renderOverview();
+    }
+
+    function answerMCQ(lessonId, qIdx, optIdx) {
+      const key = `${lessonId}_${qIdx}`;
+      state.quizAnswers[key] = optIdx;
+      renderLesson();
+    }
+
+    function resetQuiz(lessonId) {
+      const lesson = ALL_LESSONS.find(l => l.id === lessonId);
+      lesson.mcqs.forEach((_, idx) => {
+        delete state.quizAnswers[`${lessonId}_${idx}`];
+      });
+      showToast('Quiz reset — try again!');
+      renderLesson();
+    }
+
+    function toggleWrittenAnswer(lessonId, wIdx) {
+      const key = `${lessonId}_${wIdx}`;
+      if (state.revealedWritten.has(key)) {
+        state.revealedWritten.delete(key);
+      } else {
+        state.revealedWritten.add(key);
+      }
+      renderLesson();
+    }
+
+    // =========================================================================
+    // OVERVIEW DASHBOARD RENDERER
+    // =========================================================================
+    function renderOverview() {
+      const main = document.getElementById('main-content');
+      const completedCount = state.completedLessons.size;
+      const totalCount = ALL_LESSONS.length;
+      const pct = Math.round((completedCount / totalCount) * 100);
+
+      const unitCardsHTML = CURRICULUM.map(unit => {
+        const unitCompleted = unit.lessons.filter(l => state.completedLessons.has(l.id)).length;
+        return `
+          <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 mb-1.5">
+                  Unit ${unit.unitId} • ${unit.lessons.length} Lessons
+                </span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${unit.unitTitle}</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">${unit.unitDescription}</p>
+              </div>
+              <div class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start sm:self-center shrink-0">
+                ${unitCompleted} / ${unit.lessons.length} Completed
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${unit.lessons.map(lesson => {
+                const isDone = state.completedLessons.has(lesson.id);
+                return `
+                  <div
+                    onclick="selectLesson('${lesson.id}')"
+                    class="group cursor-pointer p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 transition-all flex items-start justify-between gap-3"
+                  >
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                          Lesson ${lesson.id}
+                        </span>
+                        <span class="text-xs text-slate-400">${lesson.pages}</span>
+                      </div>
+                      <h4 class="font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+                        ${lesson.title}
+                      </h4>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                        ${lesson.outcomes[0]}
+                      </p>
+                    </div>
+                    <div class="shrink-0 mt-1">
+                      ${
+                        isDone
+                          ? `<span class="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-bold">✓</span>`
+                          : `<span class="w-7 h-7 rounded-full bg-slate-200/70 dark:bg-slate-700 text-slate-500 dark:text-slate-300 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-xs transition">→</span>`
+                      }
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      main.innerHTML = `
+        <div class="space-y-6">
+          <!-- Hero Banner -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 text-white p-6 sm:p-8 shadow-lg">
+            <div class="relative z-10 max-w-2xl space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-xs">
+                  ✨ Complete Curriculum • All 17 Lessons Approved
+                </span>
+                ${
+                  state.studentName
+                    ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-100 border border-emerald-300/30">
+                        👋 أهلاً ${state.studentName} — فصل ${state.studentClass}
+                      </span>`
+                    : ''
+                }
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Second Preparatory Mathematics — First Term
+              </h2>
+              <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                Study structured lesson summaries, test your conceptual understanding with instant-feedback interactive quizzes, and solve original textbook problems with verified step-by-step solutions.
+              </p>
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <button onclick="selectLesson('1-1')" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 transition shadow-sm">
+                  Start Lesson 1-1 →
+                </button>
+                <div class="px-4 py-2 rounded-xl bg-white/10 text-xs font-semibold">
+                  Progress: ${completedCount} of ${totalCount} Lessons (${pct}%)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- All 4 Units -->
+          <div class="space-y-6">
+            ${unitCardsHTML}
+          </div>
+        </div>
+      `;
+
+      renderMath();
+    }
+
+    // =========================================================================
+    // LESSON WORKSPACE RENDERER
+    // =========================================================================
+    function renderLesson() {
+      const main = document.getElementById('main-content');
+      const idx = ALL_LESSONS.findIndex(l => l.id === state.activeLessonId);
+      const lesson = ALL_LESSONS[idx];
+      const prevLesson = idx > 0 ? ALL_LESSONS[idx - 1] : null;
+      const nextLesson = idx < ALL_LESSONS.length - 1 ? ALL_LESSONS[idx + 1] : null;
+      const isDone = state.completedLessons.has(lesson.id);
+
+      // Quiz score calculation
+      let answeredCount = 0;
+      let correctCount = 0;
+      lesson.mcqs.forEach((m, qIdx) => {
+        const ans = state.quizAnswers[`${lesson.id}_${qIdx}`];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === m.answer) correctCount++;
+        }
+      });
+
+      let tabBodyHTML = '';
+
+      if (state.activeTab === 'summary') {
+        tabBodyHTML = `
+          <div class="space-y-5">
+            <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">Learning Outcomes</h3>
+              <ul class="space-y-2">
+                ${lesson.outcomes.map(o => `
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+                    <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span>${o}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="p-4 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4">Core Concepts, Rules & Formulas</h3>
+              ${lesson.summaryHTML}
+            </div>
+          </div>
+        `;
+      } else if (state.activeTab === 'quiz') {
+        tabBodyHTML = `
+          <div class="space-y-4">
+            <!-- Quiz Score Header -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">Conceptual Understanding Quiz</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Select an option to check your answer immediately.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                  Score: ${correctCount} / ${lesson.mcqs.length} (${answeredCount} answered)
+                </span>
+                ${
+                  answeredCount > 0
+                    ? `<button onclick="resetQuiz('${lesson.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Reset</button>`
+                    : ''
+                }
+              </div>
+            </div>
+
+            <!-- Questions List -->
+            <div class="space-y-4">
+              ${lesson.mcqs.map((m, qIdx) => {
+                const userAns = state.quizAnswers[`${lesson.id}_${qIdx}`];
+                const isAnswered = userAns !== undefined;
+                const letters = ['(a)', '(b)', '(c)', '(d)'];
+
+                return `
+                  <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                    <p class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">${m.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${m.options.map((opt, optIdx) => {
+                        let btnStyle = "border-slate-200 dark:border-slate-700 hover:border-indigo-400 bg-slate-50/60 dark:bg-slate-800/50 text-slate-800 dark:text-slate-200";
+                        if (isAnswered) {
+                          if (optIdx === m.answer) {
+                            btnStyle = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 font-semibold";
+                          } else if (optIdx === userAns && userAns !== m.answer) {
+                            btnStyle = "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200";
+                          } else {
+                            btnStyle = "border-slate-200 dark:border-slate-800 opacity-60";
+                          }
+                        }
+
+                        return `
+                          <button
+                            onclick="answerMCQ('${lesson.id}', ${qIdx}, ${optIdx})"
+                            class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-center gap-2.5 ${btnStyle}"
+                          >
+                            <span class="font-bold text-xs opacity-75">${letters[optIdx]}</span>
+                            <span>${opt}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    ${
+                      isAnswered
+                        ? `<div class="p-3.5 rounded-xl text-xs sm:text-sm ${
+                            userAns === m.answer
+                              ? 'bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-900'
+                              : 'bg-amber-50/80 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-900'
+                          }">
+                            <strong>${userAns === m.answer ? 'Correct!' : 'Review:'}</strong> ${m.explanation}
+                          </div>`
+                        : ''
+                    }
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.activeTab === 'practice') {
+        tabBodyHTML = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h3 class="font-bold text-slate-900 dark:text-white text-base">Applying Concepts, Proofs & Subject Integration</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Solve each problem in your notebook, then click "Show Verified Solution" to check your steps.</p>
+            </div>
+
+            ${lesson.written.map((w, wIdx) => {
+              const isRevealed = state.revealedWritten.has(`${lesson.id}_${wIdx}`);
+              return `
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                  <p class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed">${w.q}</p>
+                  <div>
+                    <button
+                      onclick="toggleWrittenAnswer('${lesson.id}', ${wIdx})"
+                      class="px-4 py-2 rounded-xl text-xs font-bold transition ${
+                        isRevealed
+                          ? 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                          : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
+                      }"
+                    >
+                      ${isRevealed ? 'Hide Solution' : 'Show Verified Solution'}
+                    </button>
+                  </div>
+                  ${
+                    isRevealed
+                      ? `<div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                          <span class="font-bold text-emerald-700 dark:text-emerald-400 block mb-1">Verified Answer:</span>
+                          ${w.ans}
+                        </div>`
+                      : ''
+                  }
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      main.innerHTML = `
+        <div class="space-y-6">
+          <!-- Breadcrumb & Lesson Header Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <button onclick="showOverview()" class="hover:text-indigo-600 transition">Course</button>
+                <span>/</span>
+                <span>${lesson.unitTitle}</span>
+                <span>/</span>
+                <span class="text-indigo-600 dark:text-indigo-400">${lesson.pages}</span>
+              </div>
+
+              <button
+                onclick="toggleComplete('${lesson.id}')"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${
+                  isDone
+                    ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950 hover:text-indigo-600'
+                }"
+              >
+                <span>${isDone ? '✓ Mastered' : '○ Mark as Mastered'}</span>
+              </button>
+            </div>
+
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                <span class="text-indigo-600 dark:text-indigo-400 mr-2">Lesson ${lesson.id}:</span>${lesson.title}
+              </h2>
+            </div>
+
+            <!-- Interactive Navigation Tabs -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button
+                onclick="setTab('summary')"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
+                  state.activeTab === 'summary'
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }"
+              >
+                📖 Lesson Summary
+              </button>
+              <button
+                onclick="setTab('quiz')"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
+                  state.activeTab === 'quiz'
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }"
+              >
+                ✅ Interactive Quiz (${lesson.mcqs.length})
+              </button>
+              <button
+                onclick="setTab('practice')"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
+                  state.activeTab === 'practice'
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }"
+              >
+                ✍️ Practice & Proofs (${lesson.written.length})
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Tab Content -->
+          ${tabBodyHTML}
+
+          <!-- Bottom Prev / Next Lesson Navigation -->
+          <div class="flex items-center justify-between gap-4 pt-2">
+            ${
+              prevLesson
+                ? `<button onclick="selectLesson('${prevLesson.id}')" class="px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-left transition flex-1 max-w-xs">
+                    <span class="block text-[11px] font-semibold text-slate-400">← Previous Lesson</span>
+                    <span class="block text-sm font-bold text-slate-800 dark:text-slate-200 truncate">${prevLesson.id} ${prevLesson.title}</span>
+                  </button>`
+                : `<div></div>`
+            }
+            ${
+              nextLesson
+                ? `<button onclick="selectLesson('${nextLesson.id}')" class="px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-right transition flex-1 max-w-xs">
+                    <span class="block text-[11px] font-semibold text-slate-400">Next Lesson →</span>
+                    <span class="block text-sm font-bold text-slate-800 dark:text-slate-200 truncate">${nextLesson.id} ${nextLesson.title}</span>
+                  </button>`
+                : `<button onclick="showOverview()" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+                    🎉 Finish Course Overview
+                  </button>`
+            }
+          </div>
+        </div>
+      `;
+
+      renderMath();
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Student Welcome Form
+      const studentForm = document.getElementById('student-form');
+      studentForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('student-name-input').value.trim();
+        const classVal = document.getElementById('student-class-input').value.trim();
+        if (!nameVal || !classVal) return;
+
+        state.studentName = nameVal;
+        state.studentClass = classVal;
+        document.getElementById('welcome-modal').classList.add('hidden');
+        updateStudentBadge();
+        if (state.view === 'overview') renderOverview();
+        showToast(`أهلاً بك يا ${state.studentName} (فصل ${state.studentClass})!`);
+      });
+
+      // Theme toggle
+      const themeBtn = document.getElementById('theme-toggle');
+      themeBtn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      // Mobile sidebar toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+        backdrop.classList.toggle('hidden');
+      });
+
+      backdrop.addEventListener('click', closeMobileSidebar);
+
+      // Search inputs
+      const handleSearch = (e) => {
+        state.searchQuery = e.target.value;
+        document.getElementById('search-input').value = state.searchQuery;
+        document.getElementById('mobile-search-input').value = state.searchQuery;
+        renderSidebar();
+      };
+      document.getElementById('search-input').addEventListener('input', handleSearch);
+      document.getElementById('mobile-search-input').addEventListener('input', handleSearch);
+
+      // Initial render
+      updateProgressUI();
+      renderSidebar();
+      renderOverview();
+    });
+  </script>
+</body>
+</html>
